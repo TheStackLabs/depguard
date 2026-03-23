@@ -1,0 +1,60 @@
+{
+  "name": "@thestacklabs/depguard",
+  "version": "0.1.0",
+  "description": "Audit npm dependencies for health issues: maintenance, licenses, size, deprecation, and unused packages",
+  "keywords": [
+    "npm",
+    "audit",
+    "dependencies",
+    "health",
+    "license",
+    "deprecated",
+    "unused",
+    "cli",
+    "depguard"
+  ],
+  "license": "MIT",
+  "author": "Nachat Ra Sharma <https://github.com/nachatra-sharma>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thestacklabs/depguard"
+  },
+  "homepage": "https://github.com/thestacklabs/depguard#readme",
+  "bugs": {
+    "url": "https://github.com/thestacklabs/depguard/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "depguard": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
